@@ -23,14 +23,19 @@
       --a4-width: 210mm;
       --a4-height: 297mm;
       --a4-padding: 14mm;
+      --preview-scale: 1;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
       margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-app);
       color: var(--text-main);
@@ -43,8 +48,8 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 20px;
+      gap: 10px 14px;
+      padding: 12px 18px;
       background: #0f172a;
       color: #f8fafc;
       position: sticky;
@@ -55,17 +60,18 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px 10px;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 600;
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       padding: 3px 8px;
       border-radius: 999px;
       background: rgba(59, 130, 246, 0.22);
@@ -136,11 +142,12 @@
       font-size: 0.8rem;
     }
 
-    /* Main Workspace */
+    /* Desktop Workspace (> 1100px) */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
       min-height: calc(100vh - 56px);
+      width: 100%;
     }
 
     .editor-panel {
@@ -168,6 +175,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -240,7 +248,6 @@
       color: #ffffff;
     }
 
-    /* Accent Color Swatches + Custom Picker */
     .color-row {
       display: flex;
       align-items: center;
@@ -255,7 +262,6 @@
       border: 2px solid #ffffff;
       box-shadow: 0 0 0 1px #cbd5e1;
       padding: 0;
-      position: relative;
     }
 
     .swatch-btn.active {
@@ -314,41 +320,47 @@
       flex-direction: column;
       align-items: center;
       padding: 16px 20px 36px;
-      overflow-x: auto;
+      overflow-x: hidden;
       overflow-y: auto;
       max-height: calc(100vh - 56px);
+      width: 100%;
     }
 
     .preview-toolbar {
-      width: var(--a4-width);
-      max-width: 100%;
+      width: 100%;
+      max-width: var(--a4-width);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 10px;
-      flex-shrink: 0;
     }
 
     .save-status {
       color: #15803d;
       font-weight: 600;
+      flex-shrink: 0;
     }
 
-    .a4-viewport {
-      width: 100%;
+    /* Wrapper reserves exact scaled height so there is no blank bottom gap */
+    .a4-scale-wrapper {
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-width: var(--a4-width);
+      width: 100%;
     }
 
-    /* A4 Sheet */
+    .a4-scale-box {
+      transform: scale(var(--preview-scale));
+      transform-origin: top center;
+    }
+
+    /* Exact A4 Sheet */
     .a4-sheet {
       width: var(--a4-width);
       min-height: var(--a4-height);
-      flex: 0 0 var(--a4-width);
       background: #ffffff;
       color: #111827;
       font-family: var(--cv-font);
@@ -361,7 +373,6 @@
       word-wrap: break-word;
     }
 
-    /* Font Style Classes */
     .font-sans {
       --cv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -387,7 +398,6 @@
       flex-shrink: 0;
     }
 
-    /* Explicit LEFT / RIGHT Alignment of Photo & Name Block */
     .cv-header {
       display: flex;
       justify-content: space-between;
@@ -403,11 +413,7 @@
       min-width: 0;
     }
 
-    .cv-header--photo-left {
-      flex-direction: row;
-      text-align: left;
-    }
-
+    .cv-header--photo-left,
     .cv-header--photo-right {
       flex-direction: row;
       text-align: left;
@@ -496,12 +502,10 @@
       page-break-inside: avoid;
     }
 
-    /* Template 1: Classic Chronological */
     .template-classic .cv-role {
       font-style: italic;
     }
 
-    /* Template 2: Modern Two-Column */
     .template-modern .cv-body-grid {
       display: grid;
       grid-template-columns: 34% 66%;
@@ -531,7 +535,6 @@
       min-width: 0;
     }
 
-    /* Template 3: Executive / CV */
     .template-executive .cv-header {
       border-bottom: 2px solid var(--cv-accent);
       padding-bottom: 10px;
@@ -541,7 +544,6 @@
       border-bottom: 1px solid var(--cv-accent);
     }
 
-    /* Template 4: Minimalist */
     .template-minimalist {
       padding: 16mm;
     }
@@ -570,27 +572,62 @@
       border-width: 1px;
     }
 
+    /* Tablet View (<= 1100px) */
     @media (max-width: 1100px) {
       .workspace {
         grid-template-columns: 1fr;
+        min-height: auto;
       }
 
       .editor-panel,
       .preview-panel {
         max-height: none;
-        overflow: visible;
+        overflow-y: visible;
       }
 
       .preview-panel {
-        overflow-x: auto;
-        align-items: flex-start;
-      }
-
-      .a4-viewport {
-        justify-content: flex-start;
+        padding: 14px 16px 28px;
       }
     }
 
+    /* Mobile View (<= 640px) */
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 10px 12px;
+      }
+
+      .brand h1 {
+        font-size: 1rem;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .header-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .editor-panel {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-panel {
+        padding: 12px 10px 24px;
+      }
+    }
+
+    /* Exact A4 Print / PDF Output */
     @page {
       size: A4 portrait;
       margin: 10mm;
@@ -608,6 +645,8 @@
         padding: 0 !important;
         background: #ffffff !important;
         width: 190mm !important;
+        max-width: none !important;
+        overflow: visible !important;
       }
 
       .no-print {
@@ -616,27 +655,26 @@
 
       .workspace,
       .preview-panel,
-      .a4-viewport {
+      .a4-scale-wrapper,
+      .a4-scale-box {
         display: block !important;
         width: 190mm !important;
-        min-width: 0 !important;
-        max-width: 190mm !important;
         height: auto !important;
+        min-height: 0 !important;
         max-height: none !important;
         margin: 0 !important;
         padding: 0 !important;
+        transform: none !important;
         overflow: visible !important;
       }
 
       .a4-sheet {
         width: 190mm !important;
         min-height: 0 !important;
-        flex: none !important;
         padding: 4mm !important;
         margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
-        transform: none !important;
         font-family: var(--cv-font) !important;
       }
 
@@ -785,8 +823,10 @@
         <span>A4 Sheet Preview (210mm &times; 297mm)</span>
         <span id="saveStatus" class="save-status">Ready</span>
       </div>
-      <div class="a4-viewport">
-        <article id="a4Sheet" class="a4-sheet template-classic font-sans align-left"></article>
+      <div class="a4-scale-wrapper" id="a4ScaleWrapper">
+        <div class="a4-scale-box" id="a4ScaleBox">
+          <article id="a4Sheet" class="a4-sheet template-classic font-sans align-left"></article>
+        </div>
       </div>
     </section>
   </main>
@@ -978,6 +1018,30 @@
           const swatchColor = String(btn.dataset.color || "").toLowerCase();
           btn.classList.toggle("active", swatchColor === color.toLowerCase());
         });
+      }
+
+      /* Fit A4 Sheet cleanly on Tablet & Mobile without clipping or excess blank space */
+      function updatePreviewScale() {
+        const panel = document.querySelector(".preview-panel");
+        const box = document.getElementById("a4ScaleBox");
+        const sheet = document.getElementById("a4Sheet");
+        if (!panel || !box || !sheet) return;
+
+        box.style.transform = "scale(1)";
+        box.style.height = "auto";
+        box.style.width = "auto";
+
+        const panelStyle = window.getComputedStyle(panel);
+        const horizontalPadding =
+          parseFloat(panelStyle.paddingLeft || "0") + parseFloat(panelStyle.paddingRight || "0");
+        const availableWidth = Math.max(240, panel.clientWidth - horizontalPadding);
+        const sheetWidth = sheet.offsetWidth || 794;
+        const sheetHeight = sheet.offsetHeight || 1123;
+
+        const scale = availableWidth < sheetWidth ? availableWidth / sheetWidth : 1;
+        box.style.transform = `scale(${scale})`;
+        box.style.width = `${sheetWidth}px`;
+        box.style.height = `${Math.round(sheetHeight * scale)}px`;
       }
 
       function persist() {
@@ -1245,6 +1309,8 @@
             ${skillsHtml}
           `;
         }
+
+        updatePreviewScale();
       }
 
       function bindAll() {
@@ -1439,6 +1505,8 @@
             window.print();
           });
         }
+
+        window.addEventListener("resize", updatePreviewScale);
       }
 
       document.addEventListener("DOMContentLoaded", async () => {
