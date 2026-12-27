@@ -132,14 +132,6 @@
       font-size: 0.8rem;
     }
 
-    .visually-hidden-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
     /* Main Workspace */
     .workspace {
       display: grid;
@@ -600,11 +592,8 @@
       <span class="badge">100% Local &bull; Free &bull; A4 Ready</span>
     </div>
     <div class="header-actions">
-      <button type="button" id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
-      <button type="button" id="importJsonTriggerBtn" class="btn btn-secondary">Import JSON</button>
-      <input type="file" id="importJsonInput" accept="application/json,.json" class="visually-hidden-input" />
       <button type="button" id="resetDataBtn" class="btn btn-danger">Reset</button>
-      <button type="button" id="downloadPdfBtn" class="btn btn-primary">Download A4 PDF</button>
+      <button type="button" id="downloadPdfBtn" class="btn btn-primary">Save As PDF</button>
     </div>
   </header>
 
@@ -770,7 +759,6 @@
         skills: "Design Systems, Accessibility (WCAG), HTML / CSS / JavaScript, User Research, Prototyping"
       };
 
-      // In-memory fallback if storage is blocked in a restricted webview
       let memoryPhotoFallback = "";
       let state = {};
 
@@ -887,7 +875,6 @@
         savePhotoToIDB(photo);
 
         const toSave = { ...state };
-        // Keep localStorage light if photo string is large
         if (photo.length > 350000) {
           toSave.photoDataUrl = "";
         }
@@ -1282,54 +1269,6 @@
             persist();
             renderRepeaters();
             renderPreview();
-          });
-        }
-
-        const exportBtn = document.getElementById("exportJsonBtn");
-        if (exportBtn) {
-          exportBtn.addEventListener("click", () => {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "resume-cv-backup.json";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-          });
-        }
-
-        const importTrigger = document.getElementById("importJsonTriggerBtn");
-        const importInput = document.getElementById("importJsonInput");
-        if (importTrigger && importInput) {
-          importTrigger.addEventListener("click", () => importInput.click());
-          importInput.addEventListener("change", (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              try {
-                const parsed = JSON.parse(String(reader.result || "{}"));
-                const base = cloneDefault();
-                state = {
-                  ...base,
-                  ...parsed,
-                  personal: { ...base.personal, ...(parsed.personal || {}) },
-                  experience: Array.isArray(parsed.experience) ? parsed.experience : base.experience,
-                  education: Array.isArray(parsed.education) ? parsed.education : base.education,
-                  extras: Array.isArray(parsed.extras) ? parsed.extras : base.extras,
-                  skills: typeof parsed.skills === "string" ? parsed.skills : base.skills
-                };
-                persist();
-                syncInputs();
-                renderPreview();
-              } catch (_) {
-                alert("Could not import JSON file.");
-              }
-              importInput.value = "";
-            };
-            reader.readAsText(file);
           });
         }
 
