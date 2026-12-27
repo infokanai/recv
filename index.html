@@ -11,9 +11,13 @@
       --text-main: #18202c;
       --text-muted: #5c687a;
       --border: #d9e0e8;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
+      --ui-accent: #1d4ed8;
+      --ui-accent-hover: #1e40af;
       --danger: #b91c1c;
+
+      /* Resume / CV customizable theme variables */
+      --cv-accent: #2563eb;
+      --cv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
       /* Exact A4 dimensions: 210mm x 297mm */
       --a4-width: 210mm;
@@ -94,12 +98,12 @@
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: var(--ui-accent);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: var(--ui-accent-hover);
     }
 
     .btn-secondary {
@@ -205,7 +209,7 @@
     select:focus,
     textarea:focus {
       outline: 2px solid rgba(29, 78, 216, 0.25);
-      border-color: var(--accent);
+      border-color: var(--ui-accent);
     }
 
     .grid-2 {
@@ -232,8 +236,46 @@
     }
 
     .seg-btn.active {
-      background: var(--accent);
+      background: var(--ui-accent);
       color: #ffffff;
+    }
+
+    /* Accent Color Swatches + Custom Picker */
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      padding: 0;
+      position: relative;
+    }
+
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--text-main);
+    }
+
+    input[type="color"] {
+      width: 34px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .color-hex-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .photo-controls {
@@ -309,6 +351,7 @@
       flex: 0 0 var(--a4-width);
       background: #ffffff;
       color: #111827;
+      font-family: var(--cv-font);
       padding: var(--a4-padding);
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
       border: 1px solid #e2e8f0;
@@ -318,12 +361,29 @@
       word-wrap: break-word;
     }
 
+    /* Font Style Classes */
+    .font-sans {
+      --cv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .font-serif {
+      --cv-font: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .font-editorial {
+      --cv-font: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    }
+
+    .font-mono {
+      --cv-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
     .cv-photo {
       width: 84px;
       height: 84px;
       object-fit: cover;
       border-radius: 8px;
-      border: 1px solid #d1d5db;
+      border: 2px solid var(--cv-accent);
       flex-shrink: 0;
     }
 
@@ -357,13 +417,14 @@
       margin: 0;
       font-size: 1.65rem;
       line-height: 1.15;
+      color: #111827;
     }
 
     .cv-role {
       margin: 4px 0 6px;
       font-size: 0.95rem;
       font-weight: 600;
-      color: #2563eb;
+      color: var(--cv-accent);
     }
 
     .cv-contact {
@@ -383,7 +444,8 @@
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      border-bottom: 1.5px solid #1f2937;
+      color: var(--cv-accent);
+      border-bottom: 1.5px solid var(--cv-accent);
       padding-bottom: 3px;
       break-after: avoid;
       page-break-after: avoid;
@@ -427,19 +489,15 @@
       font-size: 0.77rem;
       padding: 2px 8px;
       border-radius: 4px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border: 1px solid var(--cv-accent);
+      color: #111827;
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
     /* Template 1: Classic Chronological */
-    .template-classic {
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
     .template-classic .cv-role {
-      color: #374151;
       font-style: italic;
     }
 
@@ -465,6 +523,7 @@
       padding: 10px;
       border-radius: 6px;
       border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--cv-accent);
       min-width: 0;
     }
 
@@ -474,13 +533,12 @@
 
     /* Template 3: Executive / CV */
     .template-executive .cv-header {
-      border-bottom: 2px solid #0f172a;
+      border-bottom: 2px solid var(--cv-accent);
       padding-bottom: 10px;
     }
 
     .template-executive .cv-section-title {
-      color: #0f172a;
-      border-bottom: 1px solid #94a3b8;
+      border-bottom: 1px solid var(--cv-accent);
     }
 
     /* Template 4: Minimalist */
@@ -494,20 +552,22 @@
     }
 
     .template-minimalist .cv-name {
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: -0.02em;
     }
 
     .template-minimalist .cv-role {
-      color: #64748b;
       font-weight: 500;
     }
 
     .template-minimalist .cv-section-title {
       border-bottom: none;
-      color: #64748b;
       font-size: 0.76rem;
       letter-spacing: 0.1em;
+    }
+
+    .template-minimalist .cv-photo {
+      border-width: 1px;
     }
 
     @media (max-width: 1100px) {
@@ -577,6 +637,7 @@
         border: none !important;
         box-shadow: none !important;
         transform: none !important;
+        font-family: var(--cv-font) !important;
       }
 
       .template-minimalist {
@@ -600,7 +661,7 @@
   <main class="workspace">
     <aside class="editor-panel no-print" aria-label="Resume and CV Editor">
       <section class="card">
-        <h2>Template &amp; Photo Layout</h2>
+        <h2>Template, Theme &amp; Photo Layout</h2>
         <div class="field-group">
           <label for="templateSelect">Select Style Template</label>
           <select id="templateSelect">
@@ -609,6 +670,30 @@
             <option value="executive">3. Executive / CV</option>
             <option value="minimalist">4. Minimalist</option>
           </select>
+        </div>
+
+        <div class="field-group">
+          <label for="fontSelect">Font Style</label>
+          <select id="fontSelect">
+            <option value="sans">Clean Sans (Modern &amp; Clear)</option>
+            <option value="serif">Classic Serif (Traditional)</option>
+            <option value="editorial">Editorial Serif (Academic / CV)</option>
+            <option value="mono">Monospace (Technical / Dev)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Accent Color</span>
+          <div class="color-row" id="accentSwatches">
+            <button type="button" class="swatch-btn" data-color="#2563eb" title="Royal Blue" style="background:#2563eb;"></button>
+            <button type="button" class="swatch-btn" data-color="#0f172a" title="Slate Navy" style="background:#0f172a;"></button>
+            <button type="button" class="swatch-btn" data-color="#047857" title="Emerald" style="background:#047857;"></button>
+            <button type="button" class="swatch-btn" data-color="#b91c1c" title="Crimson" style="background:#b91c1c;"></button>
+            <button type="button" class="swatch-btn" data-color="#6d28d9" title="Violet" style="background:#6d28d9;"></button>
+            <button type="button" class="swatch-btn" data-color="#b45309" title="Amber" style="background:#b45309;"></button>
+            <input type="color" id="customColorPicker" value="#2563eb" aria-label="Custom accent color" title="Custom color" />
+            <span id="accentHexLabel" class="color-hex-label">#2563eb</span>
+          </div>
         </div>
 
         <div class="field-group">
@@ -701,20 +786,25 @@
         <span id="saveStatus" class="save-status">Ready</span>
       </div>
       <div class="a4-viewport">
-        <article id="a4Sheet" class="a4-sheet template-classic align-left"></article>
+        <article id="a4Sheet" class="a4-sheet template-classic font-sans align-left"></article>
       </div>
     </section>
   </main>
 
   <script>
     (function () {
-      const STORAGE_KEY = "resume_cv_builder_state_v1";
+      const STORAGE_KEY = "resume_cv_builder_state_v2";
       const DB_NAME = "ResumeCVPhotoDB";
       const STORE_NAME = "photos";
       const PHOTO_KEY = "profile_photo";
 
+      const VALID_TEMPLATES = ["classic", "modern", "executive", "minimalist"];
+      const VALID_FONTS = ["sans", "serif", "editorial", "mono"];
+
       const DEFAULT_STATE = {
         template: "classic",
+        fontStyle: "sans",
+        accentColor: "#2563eb",
         photoAlign: "left",
         photoDataUrl: "",
         personal: {
@@ -764,6 +854,10 @@
 
       function cloneDefault() {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function isValidHex(val) {
+        return /^#[0-9a-fA-F]{6}$/.test(String(val || "").trim());
       }
 
       function safeLocalGet(key) {
@@ -846,9 +940,9 @@
         try {
           const parsed = JSON.parse(raw);
           return {
-            template: ["classic", "modern", "executive", "minimalist"].includes(parsed.template)
-              ? parsed.template
-              : base.template,
+            template: VALID_TEMPLATES.includes(parsed.template) ? parsed.template : base.template,
+            fontStyle: VALID_FONTS.includes(parsed.fontStyle) ? parsed.fontStyle : base.fontStyle,
+            accentColor: isValidHex(parsed.accentColor) ? parsed.accentColor : base.accentColor,
             photoAlign: parsed.photoAlign === "right" ? "right" : "left",
             photoDataUrl: typeof parsed.photoDataUrl === "string" ? parsed.photoDataUrl : "",
             personal: {
@@ -868,6 +962,22 @@
       function setStatus(text) {
         const el = document.getElementById("saveStatus");
         if (el) el.textContent = text;
+      }
+
+      function applyThemeVars() {
+        const color = isValidHex(state.accentColor) ? state.accentColor : DEFAULT_STATE.accentColor;
+        document.documentElement.style.setProperty("--cv-accent", color);
+
+        const picker = document.getElementById("customColorPicker");
+        if (picker) picker.value = color;
+
+        const hexLabel = document.getElementById("accentHexLabel");
+        if (hexLabel) hexLabel.textContent = color.toLowerCase();
+
+        document.querySelectorAll("#accentSwatches .swatch-btn").forEach((btn) => {
+          const swatchColor = String(btn.dataset.color || "").toLowerCase();
+          btn.classList.toggle("active", swatchColor === color.toLowerCase());
+        });
       }
 
       function persist() {
@@ -997,6 +1107,11 @@
         const tplSelect = document.getElementById("templateSelect");
         if (tplSelect) tplSelect.value = state.template;
 
+        const fontSelect = document.getElementById("fontSelect");
+        if (fontSelect) fontSelect.value = state.fontStyle;
+
+        applyThemeVars();
+
         const leftBtn = document.getElementById("alignLeftBtn");
         const rightBtn = document.getElementById("alignRightBtn");
         if (leftBtn) leftBtn.classList.toggle("active", state.photoAlign === "left");
@@ -1019,7 +1134,8 @@
         const sheet = document.getElementById("a4Sheet");
         if (!sheet) return;
 
-        sheet.className = `a4-sheet template-${state.template} align-${state.photoAlign}`;
+        applyThemeVars();
+        sheet.className = `a4-sheet template-${state.template} font-${state.fontStyle} align-${state.photoAlign}`;
 
         const p = state.personal || {};
         const contactItems = [p.email, p.phone, p.location, p.website].filter(Boolean);
@@ -1171,6 +1287,37 @@
             state.template = e.target.value;
             persist();
             renderPreview();
+          });
+        }
+
+        const fontSelect = document.getElementById("fontSelect");
+        if (fontSelect) {
+          fontSelect.addEventListener("change", (e) => {
+            state.fontStyle = VALID_FONTS.includes(e.target.value) ? e.target.value : "sans";
+            persist();
+            renderPreview();
+          });
+        }
+
+        const swatchesContainer = document.getElementById("accentSwatches");
+        if (swatchesContainer) {
+          swatchesContainer.addEventListener("click", (e) => {
+            const btn = e.target.closest(".swatch-btn");
+            if (!btn || !btn.dataset.color) return;
+            state.accentColor = btn.dataset.color;
+            persist();
+            renderPreview();
+          });
+        }
+
+        const customColorPicker = document.getElementById("customColorPicker");
+        if (customColorPicker) {
+          customColorPicker.addEventListener("input", (e) => {
+            if (isValidHex(e.target.value)) {
+              state.accentColor = e.target.value;
+              persist();
+              renderPreview();
+            }
           });
         }
 
