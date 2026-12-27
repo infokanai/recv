@@ -296,8 +296,8 @@ function renderPreview() {
 
   const headerHtml =
     state.photoAlign === "right"
-      ? `<header class="cv-header">${infoBlockHtml}${photoHtml}</header>`
-      : `<header class="cv-header">${photoHtml}${infoBlockHtml}</header>`;
+      ? `<header class="cv-header cv-header--photo-right">${infoBlockHtml}${photoHtml}</header>`
+      : `<header class="cv-header cv-header--photo-left">${photoHtml}${infoBlockHtml}</header>`;
 
   const summaryHtml = p.summary
     ? `<section class="cv-section"><h2 class="cv-section-title">Summary</h2><p class="cv-entry-desc">${escapeHtml(p.summary)}</p></section>`
