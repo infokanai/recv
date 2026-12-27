@@ -8,12 +8,12 @@ const DEFAULT_STATE = {
   photoAlign: "left",
   photoDataUrl: "",
   personal: {
-    fullName: "Jordan Taylor",
+    fullName: "Your Name",
     jobTitle: "Senior Product Designer & Front-End Engineer",
-    email: "jordan.taylor@example.com",
+    email: "name@example.com",
     phone: "+1 (555) 234-5678",
     location: "Austin, TX",
-    website: "https://jordantaylor.dev",
+    website: "your website or linkedin profile",
     summary:
       "Product-focused designer and engineer with 7+ years building accessible web applications, design systems, and clear user workflows."
   },
