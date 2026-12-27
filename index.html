@@ -3,8 +3,586 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Local Resume &amp; CV Builder (A4)</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Free Local Resume &amp; CV Builder (A4)</title>
+  <style>
+    :root {
+      --bg-app: #eef1f5;
+      --bg-card: #ffffff;
+      --text-main: #18202c;
+      --text-muted: #5c687a;
+      --border: #d9e0e8;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --danger: #b91c1c;
+
+      /* Exact A4 paper size: 210mm x 297mm */
+      --a4-width: 210mm;
+      --a4-height: 297mm;
+      --a4-padding: 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Top Bar */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button,
+    .file-label {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.16);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: rgba(185, 28, 28, 0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      min-height: calc(100vh - 56px);
+    }
+
+    .editor-panel {
+      padding: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label,
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      border: none;
+      background: #f8fafc;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .photo-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .repeater-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .repeater-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Preview Panel */
+    .preview-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 20px 36px;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+    }
+
+    .preview-toolbar {
+      width: var(--a4-width);
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .save-status {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .a4-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-width: var(--a4-width);
+    }
+
+    /* A4 Sheet */
+    .a4-sheet {
+      width: var(--a4-width);
+      min-height: var(--a4-height);
+      flex: 0 0 var(--a4-width);
+      background: #ffffff;
+      color: #111827;
+      padding: var(--a4-padding);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      border: 1px solid #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .cv-photo {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      flex-shrink: 0;
+    }
+
+    /* Explicit LEFT / RIGHT Alignment of Photo & Name Block */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cv-identity {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .cv-header--photo-left {
+      flex-direction: row;
+      text-align: left;
+    }
+
+    .cv-header--photo-right {
+      flex-direction: row;
+      text-align: left;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.15;
+    }
+
+    .cv-role {
+      margin: 4px 0 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2563eb;
+    }
+
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .cv-section {
+      margin-top: 12px;
+    }
+
+    .cv-section-title {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1.5px solid #1f2937;
+      padding-bottom: 3px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .cv-entry {
+      margin-bottom: 9px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cv-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cv-entry-sub {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-bottom: 2px;
+    }
+
+    .cv-entry-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #1f2937;
+      white-space: pre-line;
+    }
+
+    .cv-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cv-skill-chip {
+      font-size: 0.77rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Template 1: Classic Chronological */
+    .template-classic {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .template-classic .cv-role {
+      color: #374151;
+      font-style: italic;
+    }
+
+    /* Template 2: Modern Two-Column */
+    .template-modern .cv-body-grid {
+      display: grid;
+      grid-template-columns: 34% 66%;
+      gap: 14px;
+      margin-top: 8px;
+      align-items: start;
+    }
+
+    .template-modern.align-right .cv-body-grid {
+      grid-template-columns: 66% 34%;
+    }
+
+    .template-modern.align-right .cv-sidebar {
+      order: 2;
+    }
+
+    .template-modern .cv-sidebar {
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      min-width: 0;
+    }
+
+    .template-modern .cv-main {
+      min-width: 0;
+    }
+
+    /* Template 3: Executive / CV */
+    .template-executive .cv-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+    }
+
+    .template-executive .cv-section-title {
+      color: #0f172a;
+      border-bottom: 1px solid #94a3b8;
+    }
+
+    /* Template 4: Minimalist */
+    .template-minimalist {
+      padding: 16mm;
+    }
+
+    .template-minimalist .cv-header {
+      border-bottom: none;
+      margin-bottom: 16px;
+    }
+
+    .template-minimalist .cv-name {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .template-minimalist .cv-role {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .template-minimalist .cv-section-title {
+      border-bottom: none;
+      color: #64748b;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 1100px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .editor-panel,
+      .preview-panel {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .preview-panel {
+        overflow-x: auto;
+        align-items: flex-start;
+      }
+
+      .a4-viewport {
+        justify-content: flex-start;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 190mm !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .workspace,
+      .preview-panel,
+      .a4-viewport {
+        display: block !important;
+        width: 190mm !important;
+        min-width: 0 !important;
+        max-width: 190mm !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .a4-sheet {
+        width: 190mm !important;
+        min-height: 0 !important;
+        flex: none !important;
+        padding: 4mm !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+
+      .template-minimalist {
+        padding: 6mm !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="app-header no-print">
@@ -22,7 +600,6 @@
   </header>
 
   <main class="workspace">
-    <!-- LEFT / EDITOR PANEL -->
     <aside class="editor-panel no-print" aria-label="Resume and CV Editor">
       <section class="card">
         <h2>Template &amp; Photo Layout</h2>
@@ -37,7 +614,7 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">Photo Alignment (Name Stays Opposite)</span>
+          <span class="field-label">Photo Alignment</span>
           <div class="segmented" role="group" aria-label="Align photo left or right">
             <button type="button" id="alignLeftBtn" class="seg-btn active" data-align="left">Photo LEFT</button>
             <button type="button" id="alignRightBtn" class="seg-btn" data-align="right">Photo RIGHT</button>
@@ -120,20 +697,59 @@
       </section>
     </aside>
 
-    <!-- RIGHT / A4 LIVE PREVIEW -->
     <section class="preview-panel" aria-label="A4 Live Preview">
       <div class="preview-toolbar no-print">
         <span>A4 Sheet Preview (210mm &times; 297mm)</span>
         <span id="saveStatus" class="save-status">Saved locally</span>
       </div>
       <div class="a4-viewport">
-        <article id="a4Sheet" class="a4-sheet template-classic align-left">
-          <!-- Rendered dynamically by app.js -->
-        </article>
+        <article id="a4Sheet" class="a4-sheet template-classic align-left"></article>
       </div>
     </section>
   </main>
 
-  <script src="app.js"></script>
-</body>
-</html>
+  <script>
+    const STORAGE_KEY = "resume_cv_builder_state_v1";
+    const DB_NAME = "ResumeCVPhotoDB";
+    const STORE_NAME = "photos";
+    const PHOTO_KEY = "profile_photo";
+
+    const DEFAULT_STATE = {
+      template: "classic",
+      photoAlign: "left",
+      photoDataUrl: "",
+      personal: {
+        fullName: "Jordan Taylor",
+        jobTitle: "Senior Product Designer & Front-End Engineer",
+        email: "jordan.taylor@example.com",
+        phone: "+1 (555) 234-5678",
+        location: "Austin, TX",
+        website: "https://jordantaylor.dev",
+        summary:
+          "Product-focused designer and engineer with 7+ years building accessible web applications, design systems, and clear user workflows."
+      },
+      experience: [
+        {
+          role: "Senior Product Designer",
+          org: "Northstar Cloud",
+          period: "2023 – Present",
+          details: "Led design system adoption across 6 product squads, cutting UI implementation time by 30%."
+        },
+        {
+          role: "Product Designer",
+          org: "Clearwater Analytics",
+          period: "2020 – 2023",
+          details: "Designed reporting workflows and self-serve onboarding used by over 45,000 weekly active users."
+        }
+      ],
+      education: [
+        {
+          degree: "B.S. in Human-Computer Interaction",
+          institution: "University of Texas at Austin",
+          period: "2016 – 2020",
+          details: "Focus on interface systems, typography, and usability research."
+        }
+      ],
+      extras: [
+        {
+          title: "Open-Source Accessible UI Primitives",
