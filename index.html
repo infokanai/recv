@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Resume &amp; CV Builder (A4)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="brand">
+      <h1>Resume &amp; CV Studio</h1>
+      <span class="badge">100% Local &bull; Free &bull; A4 Ready</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+      <label class="btn btn-secondary file-label" for="importJsonInput">Import JSON</label>
+      <input type="file" id="importJsonInput" accept="application/json" hidden />
+      <button type="button" id="resetDataBtn" class="btn btn-danger">Reset</button>
+      <button type="button" id="downloadPdfBtn" class="btn btn-primary">Download A4 PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT / EDITOR PANEL -->
+    <aside class="editor-panel no-print" aria-label="Resume and CV Editor">
+      <section class="card">
+        <h2>Template &amp; Photo Layout</h2>
+        <div class="field-group">
+          <label for="templateSelect">Select Style Template</label>
+          <select id="templateSelect">
+            <option value="classic">1. Classic Chronological</option>
+            <option value="modern">2. Modern Two-Column</option>
+            <option value="executive">3. Executive / CV</option>
+            <option value="minimalist">4. Minimalist</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Photo &amp; Header Alignment</span>
+          <div class="segmented" role="group" aria-label="Align photo left or right">
+            <button type="button" id="alignLeftBtn" class="seg-btn active" data-align="left">Align LEFT</button>
+            <button type="button" id="alignRightBtn" class="seg-btn" data-align="right">Align RIGHT</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="photoInput">Profile Photo (JPG, PNG, WebP)</label>
+          <div class="photo-controls">
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" />
+            <button type="button" id="removePhotoBtn" class="btn btn-ghost btn-sm">Remove Photo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Personal Information</h2>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Jordan Taylor" />
+          </div>
+          <div class="field-group">
+            <label for="jobTitle">Headline / Role</label>
+            <input type="text" id="jobTitle" placeholder="Senior Product Designer" />
+          </div>
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="jordan@example.com" />
+          </div>
+          <div class="field-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 234-5678" />
+          </div>
+          <div class="field-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="Austin, TX" />
+          </div>
+          <div class="field-group">
+            <label for="website">Portfolio / LinkedIn</label>
+            <input type="url" id="website" placeholder="https://jordantaylor.dev" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="summary">Professional Summary / CV Profile</label>
+          <textarea id="summary" rows="4" placeholder="Summarize experience, domain strengths, and key outcomes..."></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Work Experience</h2>
+          <button type="button" id="addExperienceBtn" class="btn btn-sm btn-secondary">+ Add Role</button>
+        </div>
+        <div id="experienceList" class="repeater-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Education</h2>
+          <button type="button" id="addEducationBtn" class="btn btn-sm btn-secondary">+ Add Education</button>
+        </div>
+        <div id="educationList" class="repeater-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Projects, Publications &amp; Certifications</h2>
+          <button type="button" id="addExtraBtn" class="btn btn-sm btn-secondary">+ Add Item</button>
+        </div>
+        <div id="extraList" class="repeater-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Skills (Comma-Separated)</h2>
+        <div class="field-group">
+          <label for="skillsInput">Core Skills &amp; Tools</label>
+          <textarea id="skillsInput" rows="2" placeholder="Product Strategy, Design Systems, TypeScript, User Research"></textarea>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT / A4 LIVE PREVIEW -->
+    <section class="preview-panel" aria-label="A4 Live Preview">
+      <div class="preview-toolbar no-print">
+        <span>A4 Sheet Preview (210mm &times; 297mm)</span>
+        <span id="saveStatus" class="save-status">Saved locally</span>
+      </div>
+      <div class="a4-viewport">
+        <article id="a4Sheet" class="a4-sheet template-classic align-left">
+          <!-- Rendered dynamically by app.js -->
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
